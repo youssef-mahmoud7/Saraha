@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saraha | Anonymous Messaging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navbar" class="navbar" hidden>
+    <div class="nav-inner">
+        <a class="nav-brand" href="#" onclick="event.preventDefault(); showView('profile');">Saraha<span>.</span></a>
+        <div id="navMenu" class="nav-menu">
+            <button type="button" class="nav-item active" data-target="profile" onclick="showView('profile')">My Profile</button>
+            <button type="button" class="nav-item" data-target="messages" onclick="showView('messages')">Messages</button>
+            <button type="button" class="nav-item" data-target="contacts" onclick="showView('contacts')">Contacts</button>
+            <button type="button" class="nav-item" data-target="favorites" onclick="showView('favorites')">Favorites</button>
+            <button type="button" class="nav-item nav-logout" onclick="logout()">Logout</button>
+        </div>
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<div class="container">
+    <header id="siteHeader">
+        <h1>Saraha<span>.</span></h1>
+        <p>Message Anonymously</p>
+    </header>
+
+    <section id="authSection" class="card">
+        <h2>Welcome</h2>
+        <p>Login or create a new account</p>
+
+        <form onsubmit="event.preventDefault(); login();">
+            <label for="username">Username</label>
+            <input id="username" placeholder="Enter your username" autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <div class="pass-wrap">
+                <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="toggle-pass" onclick="togglePass(this)">Show</button>
+            </div>
+
+            <div class="buttons">
+                <button type="submit">Login</button>
+                <button type="button" class="secondary" onclick="register()">Register</button>
+            </div>
+        </form>
+    </section>
+
+    <main id="dashboard" hidden>
+        <section class="card view-section" data-view="profile">
+            <div class="user-header">
+                <h2 id="userInfo">Main Menu</h2>
+                <div class="header-actions">
+                    <button type="button" class="btn-ic soft-s" onclick="loadStats()"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button>
+                </div>
+            </div>
+            <p class="subtitle">No names, no fear. Just honest thoughts.</p>
+
+            <div class="stats-grid">
+                <button type="button" class="stat-card stat-b" onclick="showView('contacts'); sortedContacts();">
+                    <span class="badge b"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+                    <span id="statContacts" class="stat-val">–</span>
+                    <span class="stat-label">Contacts</span>
+                </button>
+
+                <button type="button" class="stat-card stat-p" onclick="showView('messages'); receivedMessages();">
+                    <span class="badge p"><svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-7a2 2 0 0 0-1.8-1H7.3a2 2 0 0 0-1.8 1Z"/></svg></span>
+                    <span id="statReceived" class="stat-val">–</span>
+                    <span class="stat-label">Received Messages</span>
+                </button>
+
+                <button type="button" class="stat-card stat-e" onclick="showView('messages'); sentMessages();">
+                    <span class="badge e"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></span>
+                    <span id="statSent" class="stat-val">–</span>
+                    <span class="stat-label">Sent Messages</span>
+                </button>
+
+                <button type="button" class="stat-card stat-g" onclick="showView('favorites'); viewFavorites();">
+                    <span class="badge g"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg></span>
+                    <span id="statFavorites" class="stat-val">–</span>
+                    <span class="stat-label">Favorites</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="grid view-section" data-view="messages" hidden>
+            <section class="card accent-p">
+                <h3 class="card-title"><span class="badge p"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></span>Send Message</h3>
+                <label for="receiverId">Receiver User ID</label>
+                <input id="receiverId" type="number" placeholder="Enter receiver ID">
+                <label for="messageContent">Message</label>
+                <textarea id="messageContent" placeholder="Say what you can't say to my face"></textarea>
+                <div class="btn-grid">
+                    <button class="btn-ic" onclick="sendMessage()"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg>Send</button>
+                    <button class="btn-ic soft-s" onclick="undoMessage()"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo Last</button>
+                </div>
+            </section>
+
+            <section class="card accent-p">
+                <h3 class="card-title"><span class="badge p"><svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-7a2 2 0 0 0-1.8-1H7.3a2 2 0 0 0-1.8 1Z"/></svg></span>Messages</h3>
+                <div class="btn-grid">
+                    <button class="tile soft-p" onclick="receivedMessages()"><svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-7a2 2 0 0 0-1.8-1H7.3a2 2 0 0 0-1.8 1Z"/></svg>Received</button>
+                    <button class="tile soft-b" onclick="sentMessages()"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>Sent</button>
+                </div>
+                <hr class="divider">
+                <label for="senderId">Filter by Sender ID</label>
+                <div class="inline-row">
+                    <input id="senderId" type="number" placeholder="Enter sender ID">
+                    <button class="btn-ic soft-s" onclick="receivedFrom()"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>From User</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="card view-section message-results-card" data-view="messages" hidden>
+            <div class="message-list-heading">
+                <div>
+                    <h3 id="messageListTitle">Received Messages</h3>
+                    <p class="message-list-subtitle">Your conversations, clearly organized.</p>
+                </div>
+                <span id="messageListCount" class="message-count">0 messages</span>
+            </div>
+            <div id="messageList" class="message-list" aria-live="polite">
+                <div class="empty-state">
+                    <span class="empty-state-icon">✉</span>
+                    <p>Select Received or Sent to view your messages.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card view-section accent-b" data-view="contacts" hidden>
+            <h3 class="card-title"><span class="badge b"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>Contacts</h3>
+            <label for="contactId">User ID</label>
+            <input id="contactId" type="number" placeholder="Enter user ID">
+            <div class="act-bar">
+                <button class="tile soft-p" onclick="addContact()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+                <button class="tile soft-b" onclick="searchContact()"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
+                <button class="tile soft-s" onclick="sortedContacts()"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>Sort All</button>
+                <button class="tile soft-d" onclick="removeContact()"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Remove</button>
+            </div>
+        </section>
+
+        <section class="card view-section accent-g" data-view="favorites" hidden>
+            <h3 class="card-title"><span class="badge g"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg></span>Favorites</h3>
+            <label for="favoriteId">Message ID</label>
+            <div class="inline-row">
+                <input id="favoriteId" type="number" placeholder="Enter message ID">
+                <button class="btn-ic soft-g" onclick="addFavorite()"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg>Add Favorite</button>
+            </div>
+            <hr class="divider">
+            <div class="btn-grid">
+                <button class="tile soft-g" onclick="viewFavorites()"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg>View All</button>
+                <button class="tile soft-d" onclick="removeOldestFavorite()"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Remove Oldest</button>
+            </div>
+        </section>
+
+        <section id="resultCard" class="card result-card" hidden>            <div class="res-head">
+                <h3 id="resultTitle">Results</h3>
+                <span id="resultMessage" class="status-pill">Your results will appear here.</span>
+            </div>
+            <div id="resultData"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Saraha</p>
+    </footer>
+</div>
+
+<div id="alert" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
